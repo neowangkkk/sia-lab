@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (name: string) => `${base}/luvungi/${name}`;
+const caseStudy =
+  'https://www.la-difference.com/case-studies/reseau-communautaire-dans-la-plaine-de-la-ruzizi-a-luvungi/';
+---
+<Base
+  title="Help Restore a Community Network in Luvungi · SIA Learning Society"
+  description="A student-led drive hosted by SIA Learning Society: 20 used smartphones or iPads and CAD $2,000 to support Pamoja Net, a community network in Luvungi, DR Congo."
+>
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 pt-16 pb-10">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4">Community drive &middot; Hosted by SIA Learning Society</p>
+    <h1 class="font-display text-4xl md:text-6xl leading-[1.05] max-w-3xl">
+      Help Restore a Community Network in&nbsp;Luvungi
+    </h1>
+    <p class="mt-6 max-w-prose text-lg text-muted leading-relaxed">
+      A student-led drive for Pamoja Net in the Democratic Republic of the Congo:
+      <strong class="text-ink font-medium">20 used smartphones or iPads</strong> and
+      <strong class="text-ink font-medium">CAD $2,000</strong>.
+    </p>
+    <figure class="mt-10">
+      <img
+        src={img('training-session.jpg')}
+        alt="Community members and trainers sit in a circle in a bright, open meeting space, looking at phones and laptops."
+        width="1400"
+        height="1050"
+        class="w-full max-h-[32rem] object-cover rounded-soft shadow-gentle"
+      />
+      <figcaption class="mt-3 text-xs text-muted">A Pamoja Net training session. Photo: La Différence / Pamoja Net.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Story -->
+  <section class="max-w-3xl mx-auto px-6 py-10">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4">The story</p>
+    <h2 class="font-display text-3xl md:text-4xl mb-6">A community network, rebuilt together</h2>
+    <div class="space-y-5 text-lg leading-relaxed">
+      <p>
+        Luvungi is in the Ruzizi Plain, in South Kivu, in the east of the Democratic Republic of the Congo
+        (DR Congo). An estimated 85,000 people live in the area. Internet access there is limited, expensive and
+        unreliable, and the big mobile operators do not serve all rural communities.
+      </p>
+      <p>
+        <a href="https://www.la-difference.com" rel="noopener">La Différence</a> is a Congolese organization that works on
+        digital innovation and community capacity in North and South Kivu. Its community network,
+        <strong class="font-medium">Pamoja Net</strong>, brings the Internet to rural areas that the large operators
+        do not reach. The network is designed with the community. It is free for the community in the afternoon,
+        and small local businesses pay for morning access.
+      </p>
+      <p>
+        La Différence built its first Internet infrastructure in Luvungi in 2022. In 2025, during armed conflict,
+        that infrastructure was looted and destroyed. Rebuilding is now underway with support from the Internet Society
+        Foundation. The new project will restore Internet connectivity, set up a community digital space and
+        support local digital services. The goal is to connect about 5,000 people, roughly 6% of the area, by 2030.
+      </p>
+      <p>
+        Training starts in late December or early January: how to use the Internet and devices, and how to protect
+        your privacy. In January 2027, La Différence plans to start a free 12-month pilot English-learning program in
+        Luvungi, with Canadian students as volunteer teachers.
+      </p>
+      <p>
+        Together with La Différence, we agreed on a student-led drive: a fund drive through schools, parents and the
+        public library, and a collection of used devices (phones, tablets and computers), to be shipped around
+        January.
+      </p>
+    </div>
+  </section>
+
+  <!-- The two asks -->
+  <section class="bg-warm py-16 mt-6">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-widest text-accent mb-4">The two asks</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-10">What we are collecting</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-paper p-8 rounded-soft shadow-gentle">
+          <p class="font-display text-5xl text-accent">20</p>
+          <h3 class="font-display text-2xl mt-2">used smartphones or iPads</h3>
+          <p class="mt-4 text-muted leading-relaxed">
+            Devices will be used at the Pamoja Net community space in Luvungi, for training and for learners joining
+            the planned English classes.
+          </p>
+          <p class="mt-5 text-sm"><span class="font-medium">Progress:</span> the collection is open. We will post updates here as devices arrive.</p>
+        </div>
+        <div class="bg-paper p-8 rounded-soft shadow-gentle">
+          <p class="font-display text-5xl text-accent">CAD&nbsp;$2,000</p>
+          <h3 class="font-display text-2xl mt-2">in gifts from the community</h3>
+          <p class="mt-4 text-muted leading-relaxed">
+            Gifts support the Pamoja Net project in Luvungi, including costs such as shipping and customs for donated
+            devices, equipment maintenance, learning materials and the community space.
+          </p>
+          <p class="mt-5 text-sm"><span class="font-medium">Progress:</span> the drive is open. We will post updates here as gifts arrive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to help -->
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4">How to help</p>
+    <h2 class="font-display text-3xl md:text-4xl mb-6">Donate a device, or give what you can</h2>
+    <div class="bg-accent-light rounded-soft p-7 mb-10">
+      <p class="font-display text-xl">
+        Email <a href="mailto:hello@sialab.org?subject=Luvungi%20drive">hello@sialab.org</a> to donate or arrange drop-off.
+      </p>
+      <p class="mt-2 text-sm text-muted">Tell us whether you would like to give a device, money, or both, and we will reply with the details.</p>
+    </div>
+
+    <h3 class="font-display text-2xl mb-4">Before you donate a phone or iPad</h3>
+    <ul class="space-y-3 text-lg leading-relaxed list-disc pl-6">
+      <li>Give a device that works, or can be repaired.</li>
+      <li>Reset it to factory settings so your personal data is erased.</li>
+      <li>Sign out of iCloud, Google and any other accounts.</li>
+      <li>Take out the SIM card.</li>
+      <li>Add a charger if you have one.</li>
+    </ul>
+    <p class="mt-5 text-muted">Have a different device, such as a laptop? Please email us first.</p>
+  </section>
+
+  <!-- About SIA -->
+  <section class="bg-warm py-16">
+    <div class="max-w-3xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-widest text-accent mb-4">Hosted by</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-6">About SIA Learning Society</h2>
+      <p class="text-lg leading-relaxed">
+        SIA Learning Society is an NGO founded by teachers and students from the University of Toronto. It focuses on
+        digital training and education technology, helping under-resourced communities build digital capacity and
+        supporting scientific research.
+      </p>
+      <p class="mt-4 text-muted">Toronto, Canada &middot; <a href="mailto:hello@sialab.org">hello@sialab.org</a></p>
+    </div>
+  </section>
+
+  <!-- Partner -->
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4">Our partner</p>
+    <h2 class="font-display text-3xl md:text-4xl mb-6">La Différence and Pamoja Net</h2>
+    <div class="flex flex-wrap items-center gap-6 mb-6">
+      <img src={img('pamoja-net-logo.png')} alt="Pamoja Net logo" width="140" height="99" class="h-20 w-auto rounded-soft" />
+      <img src={img('la-difference-logo.jpg')} alt="La Différence logo" width="300" height="117" class="h-12 w-auto" />
+    </div>
+    <p class="text-lg leading-relaxed">
+      <a href="https://www.la-difference.com" rel="noopener">La Différence</a> is based in the Democratic Republic of the
+      Congo. Pamoja Net began on Idjwi Island in Lake Kivu in 2017. Read more about the Luvungi network in their
+      <a href={caseStudy} rel="noopener">case study</a>.
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-6 mt-10">
+      <figure>
+        <img src={img('network-tower.jpg')} alt="A tall network mast beside a building, with a group of people standing together at its base." width="900" height="1200" loading="lazy" class="w-full h-80 object-cover rounded-soft shadow-gentle" />
+        <figcaption class="mt-2 text-xs text-muted">A Pamoja Net mast with the local team. Photo: La Différence / Pamoja Net.</figcaption>
+      </figure>
+      <figure>
+        <img src={img('community-member-phone.jpg')} alt="Two women stand outdoors in Luvungi, one holding a phone up to catch a signal." width="800" height="1067" loading="lazy" class="w-full h-80 object-cover rounded-soft shadow-gentle" />
+        <figcaption class="mt-2 text-xs text-muted">Testing a phone connection in Luvungi. Photo: La Différence / Pamoja Net.</figcaption>
+      </figure>
+    </div>
+    <figure class="mt-6">
+      <img src={img('luvungi-map.jpg')} alt="Map of the Democratic Republic of the Congo with South Kivu and Uvira Territory highlighted and Luvungi marked near Lake Tanganyika." width="1400" height="788" loading="lazy" class="w-full rounded-soft shadow-gentle" />
+      <figcaption class="mt-2 text-xs text-muted">Luvungi, Uvira Territory, South Kivu, DR Congo. Map: La Différence / Pamoja Net.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Credits -->
+  <section class="max-w-3xl mx-auto px-6 pb-24">
+    <p class="text-xs uppercase tracking-widest text-accent mb-3">Image credits</p>
+    <p class="text-sm text-muted leading-relaxed">
+      All photographs, the map and the logos on this page come from La Différence / Pamoja Net project materials, shared
+      with us for this drive. Thank you to La Différence.
+    </p>
+  </section>
+</Base>
