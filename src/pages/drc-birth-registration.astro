@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (name: string) => `${base}/drc-birth-registration/${name}`;
+const luvungiImg = (name: string) => `${base}/luvungi/${name}`;
+const unicef = 'https://www.unicef.org/drcongo/en/what-we-do/child-protection';
+---
+<Base
+  title="让每个新生儿都被及时登记 · Every Newborn Registered · SIA Learning Society"
+  description="An AI for Social Good project by SIA Learning Society with The Difference (La Différence): a teen-led effort, with mentors, to help rural communities in the DR Congo register newborns sooner."
+>
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 pt-16 pb-10">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4">AI for Social Good &middot; SIA Learning Society &times; The Difference (La Différence)</p>
+    <h1 class="font-display text-4xl md:text-6xl leading-[1.1] max-w-4xl" lang="zh-Hans">
+      让每个新生儿都被及时登记
+    </h1>
+    <p class="font-display text-2xl md:text-4xl leading-tight mt-3 text-muted max-w-4xl">
+      Every Newborn Registered
+    </p>
+    <p class="mt-6 max-w-prose text-lg text-muted leading-relaxed">
+      <span lang="zh-Hans">刚果民主共和国农村</span> &middot; Rural Democratic Republic of the Congo (DR Congo)
+    </p>
+    <figure class="mt-10">
+      <img
+        src={img('katale-mother-baby.jpg')}
+        alt="A mother in rural Katale, North Kivu, DR Congo, with her baby asleep on her back."
+        width="1920"
+        height="1280"
+        class="w-full max-h-[32rem] object-cover rounded-soft shadow-gentle"
+      />
+      <figcaption class="mt-3 text-xs text-muted">
+        <span lang="zh-Hans">北基伍省卡塔莱农村，一位母亲背着熟睡的宝宝。</span> A mother in rural Katale, North Kivu, with her baby asleep on her back. Photo: MONUSCO Photos / Abel Kavanagh, CC BY-SA 2.0.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- About -->
+  <section class="max-w-5xl mx-auto px-6 py-10">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">项目简介</span> &middot; About the project</p>
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div class="space-y-5 text-lg leading-relaxed" lang="zh-Hans">
+        <p>
+          这是 SIA Learning Society 的一个 AI for Social Good 项目。我们与刚果民主共和国（刚果金）的非政府组织 The Difference 合作，帮助农村地区建设一个简单的网上工具，让新出生的孩子能更早登记到政府的出生登记与社会保障系统。
+        </p>
+        <p>
+          我们想把这个项目交给青少年来做。在导师的指导下，青少年一边动手建设，一边更多地关注社会、理解世界不同地区经济环境的差别，从而增强社会责任感，为未来作出贡献。
+        </p>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          This is an AI for Social Good project by SIA Learning Society. Together with The Difference, a non-governmental organization in the Democratic Republic of the Congo (DR Congo), we want to help rural communities build a simple online tool so that newborn children can be registered sooner with the government's birth registration and social-security systems.
+        </p>
+        <p>
+          We want to put this project in the hands of teenagers. With guidance from mentors, they will build it while growing their attention to society and their understanding of economic differences between regions of the world, and in doing so strengthen their sense of social responsibility and their contribution to the future.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="bg-warm py-16 mt-6">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">问题所在</span> &middot; The problem</p>
+      <figure class="mb-10 max-w-[640px]">
+        <img
+          src={img('kinshasa-birth-registration.jpg')}
+          alt="A mother with her newborn as a birth is registered, Kinshasa, DR Congo."
+          width="640"
+          height="427"
+          loading="lazy"
+          class="w-full rounded-soft shadow-gentle"
+        />
+        <figcaption class="mt-3 text-xs text-muted">
+          <span lang="zh-Hans">金沙萨卡拉穆区一家产院，一位母亲为孩子办理出生登记。</span> A mother registers the birth of her child in a maternity ward in Kalamu, Kinshasa, DR Congo. Photo: UNICEF DRC / Benoit Almeras, via MONUSCO Photos, CC BY-SA 2.0.
+        </figcaption>
+      </figure>
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div class="space-y-5 text-lg leading-relaxed" lang="zh-Hans">
+          <p>
+            在偏远地区，给新生儿办出生登记非常困难。很多宝宝要过很长时间才能被登记到国家和政府的相关部门，结果是信息更新不及时、疫苗接种管理不及时，各种社会保障也跟不上。
+          </p>
+          <ul class="space-y-3 list-disc pl-6">
+            <li>法律身份：出生登记是孩子获得官方身份的第一步。</li>
+            <li>疫苗与健康：登记信息帮助卫生部门掌握新生儿，安排疫苗接种。</li>
+            <li>社会保障：没有登记，孩子更难获得各类社会保障和服务。</li>
+          </ul>
+          <p>
+            联合国儿童基金会（<a href={unicef} rel="noopener">UNICEF</a>）刚果金办公室指出，刚果金 5 岁以下儿童中，只有 40% 在民事登记处登记，只有 13% 持有出生证明。原因之一是登记系统难以覆盖新生儿，在冲突地区尤其如此。
+          </p>
+        </div>
+        <div class="space-y-5 text-lg leading-relaxed">
+          <p>
+            In remote areas, registering a newborn is very difficult. Many babies wait a long time before they are registered with the national and government bodies responsible. As a result, information is out of date, vaccination management is delayed, and all kinds of social protection arrive late.
+          </p>
+          <ul class="space-y-3 list-disc pl-6">
+            <li>Legal identity: birth registration is a child's first step to an official identity.</li>
+            <li>Vaccines and health: registration helps health services know about newborns and plan vaccinations.</li>
+            <li>Social protection: without registration, children find it harder to access social protection and services.</li>
+          </ul>
+          <p>
+            <a href={unicef} rel="noopener">UNICEF</a>'s DR Congo office reports that only 40% of children under five in the country are registered with the Civil Registry, and only 13% have a birth certificate. It attributes this to a registration system that struggles to reach newborns, a problem made worse in conflict areas.
+          </p>
+        </div>
+      </div>
+      <p class="mt-8 text-sm text-muted">
+        <span lang="zh-Hans">来源</span> / Source: <a href={unicef} rel="noopener">UNICEF DR Congo, Child protection</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Partner -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">合作伙伴</span> &middot; Our partner</p>
+    <figure class="mb-10">
+      <img
+        src={luvungiImg('training-session.jpg')}
+        alt="A Pamoja Net training session run by La Différence in Luvungi, South Kivu, DR Congo."
+        width="1400"
+        height="1050"
+        loading="lazy"
+        class="w-full max-h-[32rem] object-cover rounded-soft shadow-gentle"
+      />
+      <figcaption class="mt-3 text-xs text-muted">
+        <span lang="zh-Hans">The Difference 在南基伍省卢温吉的 Pamoja Net 培训。</span> A Pamoja Net training session by The Difference in Luvungi, South Kivu. Photo: La Différence / Pamoja Net.
+      </figcaption>
+    </figure>
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <p class="text-lg leading-relaxed" lang="zh-Hans">
+        The Difference 是刚果金的一家非政府组织，在当地主要提供互联网服务，帮助当地居民通过互联网接触外界。但他们缺少技术力量来开发和部署这样一套登记系统，因此希望与 SIA 合作。
+      </p>
+      <p class="text-lg leading-relaxed">
+        The Difference is a non-governmental organization in the DR Congo. Locally, it mainly provides internet services that help people connect to the outside world. It does not have the technical capacity to build and set up a registration system like this, so it would like to partner with SIA.
+      </p>
+    </div>
+  </section>
+
+  <!-- What we will build -->
+  <section class="bg-warm py-16">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">我们要做什么</span> &middot; What we will build</p>
+      <figure class="mb-10">
+        <img
+          src={img('drc-mother-baby-weighing.jpg')}
+          alt="A mother smiles beside her baby at a weighing scale, DR Congo."
+          width="1920"
+          height="1282"
+          loading="lazy"
+          class="w-full max-h-[32rem] object-cover rounded-soft shadow-gentle"
+        />
+        <figcaption class="mt-3 text-xs text-muted">
+          <span lang="zh-Hans">刚果金，一位母亲陪着宝宝称体重。</span> A mother with her baby at a weighing scale, DR Congo. Photo: Esther N'sapu, CC BY-SA 4.0.
+        </figcaption>
+      </figure>
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div class="space-y-5 text-lg leading-relaxed" lang="zh-Hans">
+          <p>
+            我们计划开发一个简单、适合农村条件的新生儿登记工具，帮助社区卫生人员或登记人员记录新生儿信息，并把这些信息整理好，交给政府的出生登记与社会保障系统。具体功能和流程将与 The Difference 和当地社区一起确定。
+          </p>
+          <ul class="space-y-3 list-disc pl-6">
+            <li>简单易用：适合手机或平板，界面清楚，方便当地工作人员上手。</li>
+            <li>兼顾离线：在网络不稳定的地方，先在本地记录，联网后再同步。</li>
+            <li>本地语言：界面可以考虑使用当地常用的语言。</li>
+            <li>保护隐私：只收集登记必需的信息，妥善保存。</li>
+            <li>配合现有流程：与政府的登记流程和 The Difference 的网络服务相衔接，而不是另起一套。</li>
+          </ul>
+        </div>
+        <div class="space-y-5 text-lg leading-relaxed">
+          <p>
+            We plan to develop a simple newborn registration tool suited to rural conditions. It would help community health or registration workers record newborn details and prepare them for the government's birth registration and social-security systems. The exact features and workflow will be decided together with The Difference and the local communities.
+          </p>
+          <ul class="space-y-3 list-disc pl-6">
+            <li>Simple to use: designed for phones or tablets, with a clear interface that local workers can learn quickly.</li>
+            <li>Works offline: where the connection is unreliable, records are saved on the device and synced once it is back online.</li>
+            <li>Local languages: the interface can be offered in the languages people use locally.</li>
+            <li>Privacy first: collect only the information registration needs, and keep it safe.</li>
+            <li>Fits existing processes: connects with the government's registration process and The Difference's internet services, rather than creating a separate system.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Youth program -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">青少年项目</span> &middot; The youth program</p>
+    <figure class="mb-10">
+      <img
+        src={img('drc-mother-holding-baby.jpg')}
+        alt="A mother in the DR Congo holding up her baby, with other children nearby."
+        width="1280"
+        height="853"
+        loading="lazy"
+        class="w-full max-h-[32rem] object-cover rounded-soft shadow-gentle"
+      />
+      <figcaption class="mt-3 text-xs text-muted">
+        <span lang="zh-Hans">刚果金，一位母亲抱着她的宝宝。</span> A mother in the DR Congo holding her baby. Photo: Shayi ngolu, CC BY-SA 4.0.
+      </figcaption>
+    </figure>
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div class="space-y-5 text-lg leading-relaxed" lang="zh-Hans">
+        <p>
+          这个项目将由青少年在导师指导下完成。青少年参与了解需求、设计、开发和测试，导师负责引导方向、把关技术。通过为一个真实社区解决真实问题，青少年在实践中学习。
+        </p>
+        <ul class="space-y-3 list-disc pl-6">
+          <li>关注社会：了解出生登记这样的基础公共服务，如何影响一个孩子的一生。</li>
+          <li>理解世界：认识世界不同地区在经济条件和基础设施上的差别。</li>
+          <li>技术实践：学习软件设计、开发和测试的基本方法。</li>
+          <li>跨文化合作：与刚果金的合作伙伴远程协作，学习沟通与尊重。</li>
+          <li>社会责任：培养社会责任感，思考自己能为未来作出什么贡献。</li>
+        </ul>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          Teenagers will carry out this project with guidance from mentors. The teens take part in understanding the needs, and in designing, building and testing the tool. Mentors guide the direction and review the technical work. By solving a real problem for a real community, the teenagers learn by doing.
+        </p>
+        <ul class="space-y-3 list-disc pl-6">
+          <li>Attention to society: learn how a basic public service like birth registration can shape a child's life.</li>
+          <li>Understanding the world: see how economic conditions and infrastructure differ between regions of the world.</li>
+          <li>Technical practice: learn the basics of software design, development and testing.</li>
+          <li>Cross-cultural teamwork: work remotely with partners in the DR Congo, and learn to communicate with respect.</li>
+          <li>Social responsibility: grow a sense of responsibility and think about how to contribute to the future.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section class="bg-warm py-16">
+    <div class="max-w-5xl mx-auto px-6">
+      <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">如何参与</span> &middot; Get involved</p>
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+        <ul class="space-y-3 text-lg leading-relaxed list-disc pl-6" lang="zh-Hans">
+          <li>青少年：加入项目团队，参与设计、开发和测试。</li>
+          <li>导师与志愿者：为青少年提供技术或项目指导。</li>
+          <li>合作伙伴与支持者：帮助项目与当地社区对接，或提供资源支持。</li>
+        </ul>
+        <ul class="space-y-3 text-lg leading-relaxed list-disc pl-6">
+          <li>Teenagers: join the project team and take part in design, development and testing.</li>
+          <li>Mentors and volunteers: guide the teenagers on technical or project questions.</li>
+          <li>Partners and supporters: help connect the project with local communities, or support it with resources.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">联系我们</span> &middot; Contact</p>
+    <div class="bg-accent-light rounded-soft p-7">
+      <div class="grid md:grid-cols-2 gap-6 md:gap-12">
+        <p class="text-lg leading-relaxed" lang="zh-Hans">
+          SIA Learning Society &middot; 加拿大多伦多 &middot; <a href="mailto:hello@sialab.org">hello@sialab.org</a>
+        </p>
+        <p class="text-lg leading-relaxed">
+          SIA Learning Society &middot; Toronto, Canada &middot; <a href="mailto:hello@sialab.org">hello@sialab.org</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credits -->
+  <section class="max-w-5xl mx-auto px-6 pb-24">
+    <p class="text-xs uppercase tracking-widest text-accent mb-3">Image credits</p>
+    <ul class="text-sm text-muted leading-relaxed space-y-1.5">
+      <li>Katale, North Kivu (top): MONUSCO Photos / Abel Kavanagh, CC BY-SA 2.0.</li>
+      <li>Birth registration, Kinshasa: UNICEF DRC / Benoit Almeras, via MONUSCO Photos, CC BY-SA 2.0.</li>
+      <li>Luvungi training session: La Différence / Pamoja Net.</li>
+      <li>Mother and baby at weighing scale: Esther N'sapu, CC BY-SA 4.0.</li>
+      <li>Mother holding baby: Shayi ngolu, CC BY-SA 4.0.</li>
+      <li>Birth registration figures: <a href={unicef} rel="noopener">UNICEF DR Congo, Child protection</a>.</li>
+    </ul>
+  </section>
+</Base>
