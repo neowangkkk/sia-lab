@@ -4,6 +4,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const img = (name: string) => `${base}/drc-birth-registration/${name}`;
 const luvungiImg = (name: string) => `${base}/luvungi/${name}`;
 const unicef = 'https://www.unicef.org/drcongo/en/what-we-do/child-protection';
+// Google Apps Script web app that appends sign-ups to the sign-up spreadsheet (not a secret).
+const signupEndpoint = '';
 ---
 <Base
   title="让每个新生儿都被及时登记 · Every Newborn Registered · SIA Learning Society"
@@ -244,6 +246,75 @@ const unicef = 'https://www.unicef.org/drcongo/en/what-we-do/child-protection';
     </div>
   </section>
 
+  <!-- Sign up -->
+  <section id="signup" class="max-w-3xl mx-auto px-6 py-16">
+    <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">报名</span> &middot; Sign up</p>
+    <h2 class="font-display text-3xl md:text-4xl mb-3" lang="zh-Hans">家长和中学生报名</h2>
+    <p class="font-display text-xl md:text-2xl text-muted mb-6">Sign-up for parents and secondary-school students</p>
+    <p class="text-lg leading-relaxed" lang="zh-Hans">有兴趣参与这个项目的家长和中学生，欢迎填写下面的表格。我们会通过邮箱联系报名者。</p>
+    <p class="mt-2 text-lg leading-relaxed">Parents and secondary-school students who are interested in the project are welcome to sign up below. We will contact applicants by email.</p>
+
+    <div class="mt-8 bg-warm rounded-soft p-6 md:p-8">
+      <form id="signup-form" novalidate data-endpoint={signupEndpoint} class="space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="block text-sm font-medium"><span lang="zh-Hans">家长姓名</span> <span class="text-muted font-normal">/ Parent name</span></span>
+            <input type="text" name="parentName" required maxlength="100" autocomplete="off" class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+          </label>
+          <label class="block">
+            <span class="block text-sm font-medium"><span lang="zh-Hans">学生姓名</span> <span class="text-muted font-normal">/ Student name</span></span>
+            <input type="text" name="studentName" required maxlength="100" autocomplete="off" class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+          </label>
+          <label class="block">
+            <span class="block text-sm font-medium"><span lang="zh-Hans">家长邮箱</span> <span class="text-muted font-normal">/ Parent email</span></span>
+            <input type="email" name="parentEmail" required maxlength="200" autocomplete="off" class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+          </label>
+          <label class="block">
+            <span class="block text-sm font-medium"><span lang="zh-Hans">学生邮箱</span> <span class="text-muted font-normal">/ Student email</span></span>
+            <input type="email" name="studentEmail" required maxlength="200" autocomplete="off" class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+          </label>
+          <label class="block sm:col-span-2 sm:max-w-xs">
+            <span class="block text-sm font-medium"><span lang="zh-Hans">学生年级</span> <span class="text-muted font-normal">/ Student grade</span></span>
+            <select name="grade" required class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent">
+              <option value="">— 请选择 / Select —</option>
+              <option value="Grade 7">7 年级 / Grade 7</option>
+              <option value="Grade 8">8 年级 / Grade 8</option>
+              <option value="Grade 9">9 年级 / Grade 9</option>
+              <option value="Grade 10">10 年级 / Grade 10</option>
+              <option value="Grade 11">11 年级 / Grade 11</option>
+              <option value="Grade 12">12 年级 / Grade 12</option>
+              <option value="Other">其他 / Other</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="block text-sm font-medium"><span lang="zh-Hans">学生兴趣陈述</span> <span class="text-muted font-normal">/ Student statement of interest</span></span>
+          <span class="block text-xs text-muted mt-0.5"><span lang="zh-Hans">请学生简单自我介绍，说说为什么对这个项目感兴趣。不超过 250 字（英文按 250 个单词计算）。</span> A short self-introduction: why are you interested in this project? 250 words maximum (Chinese is counted by character).</span>
+          <textarea name="statement" id="statement" required rows="6" class="mt-1.5 w-full rounded-soft border border-rule bg-paper px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"></textarea>
+          <span class="mt-1 block text-xs text-muted"><span id="statement-count">0</span> / 250 <span lang="zh-Hans">字</span> / words</span>
+        </label>
+
+        <!-- Honeypot: real people leave this empty -->
+        <div class="hidden" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="text-sm text-muted leading-relaxed">
+          <span lang="zh-Hans">隐私说明：您提交的信息只用于就本项目联系报名者。如有疑问，请联系 <a href="mailto:hello@sialab.org">hello@sialab.org</a>。</span><br />
+          Privacy: the information you submit is used only to contact applicants about this project. Questions: <a href="mailto:hello@sialab.org">hello@sialab.org</a>.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" id="signup-submit" class="inline-flex items-center gap-2 bg-accent !text-paper px-6 py-3 rounded-soft text-sm font-medium hover:shadow-hover hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span lang="zh-Hans">提交报名</span> / Submit
+          </button>
+          <p id="signup-status" role="status" aria-live="polite" class="text-sm"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section class="max-w-5xl mx-auto px-6 py-16">
     <p class="text-xs uppercase tracking-widest text-accent mb-4"><span lang="zh-Hans">联系我们</span> &middot; Contact</p>
@@ -272,3 +343,68 @@ const unicef = 'https://www.unicef.org/drcongo/en/what-we-do/child-protection';
     </ul>
   </section>
 </Base>
+
+<script>
+  // Same counting rule as the receiving script: each CJK character is one word;
+  // other runs of letters/digits separated by whitespace are one word each.
+  const CJK = /[\u3400-\u4dbf\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g;
+  function countWords(text: string): number {
+    const cjk = text.match(CJK);
+    const rest = text.replace(CJK, ' ');
+    const tokens = rest.split(/\s+/).filter((t) => /[A-Za-z0-9\u00c0-\u024f\u0400-\u04ff]/.test(t));
+    return (cjk ? cjk.length : 0) + tokens.length;
+  }
+  const MAX = 250;
+  const form = document.getElementById('signup-form') as HTMLFormElement | null;
+  if (form) {
+    const statement = document.getElementById('statement') as HTMLTextAreaElement;
+    const counter = document.getElementById('statement-count') as HTMLElement;
+    const status = document.getElementById('signup-status') as HTMLElement;
+    const button = document.getElementById('signup-submit') as HTMLButtonElement;
+    const endpoint = form.dataset.endpoint || '';
+    const say = (zh: string, en: string, ok: boolean) => {
+      status.textContent = zh + ' / ' + en;
+      status.style.color = ok ? '#2f6b3a' : '#a3322b';
+    };
+    const update = () => {
+      const n = countWords(statement.value);
+      counter.textContent = String(n);
+      counter.style.color = n > MAX ? '#a3322b' : '';
+      statement.setCustomValidity(n > MAX ? 'Too long' : '');
+      return n;
+    };
+    statement.addEventListener('input', update);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const n = update();
+      if (n > MAX) { say('陈述超过 250 字，请缩短。', 'Your statement is over 250 words. Please shorten it.', false); return; }
+      if (n < 1 || !form.checkValidity()) {
+        form.reportValidity();
+        say('请完整填写所有必填项，并检查邮箱格式。', 'Please complete every field and check the email addresses.', false);
+        return;
+      }
+      if (!endpoint) { say('报名功能暂时不可用，请发邮件至 hello@sialab.org。', 'Sign-up is temporarily unavailable. Please email hello@sialab.org.', false); return; }
+      const fd = new FormData(form);
+      const payload: Record<string, string> = {};
+      fd.forEach((v, k) => { payload[k] = String(v); });
+      payload.page = location.origin + location.pathname;
+      button.disabled = true;
+      say('正在提交…', 'Submitting…', true);
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (data && data.ok) {
+          form.reset();
+          update();
+          say('报名已提交，谢谢！我们会通过邮箱联系您。', 'Thank you! Your sign-up was submitted. We will contact you by email.', true);
+        } else {
+          say('提交失败，请检查填写内容后重试，或发邮件至 hello@sialab.org。', 'Submission failed. Please check your entries and try again, or email hello@sialab.org.', false);
+        }
+      } catch (e) {
+        say('网络错误，请稍后重试，或发邮件至 hello@sialab.org。', 'Network error. Please try again later, or email hello@sialab.org.', false);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
